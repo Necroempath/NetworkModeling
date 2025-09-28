@@ -6,6 +6,13 @@ namespace NetworkModel.Models;
 public class Computer : Host, INode
 {
     private Dictionary<IP, MAC> _arpCache = new();
+
+
+    public Computer(IP ip, MAC mac)
+    {
+        IP = ip;
+        MAC = mac;
+    }
     
     public Frame Send()
     {
@@ -21,7 +28,7 @@ public class Computer : Host, INode
         }
         else
         {
-            frame = EncapsulateL2(packet, MAC.Broadcast);
+            frame = EncapsulateL2(CreateARP(destinationIP), MAC.Broadcast);
         }
         
         return frame;
@@ -29,6 +36,6 @@ public class Computer : Host, INode
 
     public void Receive(Frame frame)
     {
-        throw new NotImplementedException();
+        Console.WriteLine("Data received");
     }
 }

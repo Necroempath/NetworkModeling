@@ -7,10 +7,10 @@ public class EndPoint
     private EndPoint _peer;
     private INode? _node = null;
 
-    public EndPoint(EndPoint _endPoint)
+    public EndPoint()
     {
-        _peer = _endPoint;
-        _endPoint._peer = this;
+        _peer = new EndPoint();
+        _peer._peer = this;
     }
 
     public void Attach(INode node)

@@ -1,23 +1,22 @@
 using NetworkModel.Utils;
+using NetworkModel.Utils.Abstractions;
 
 namespace NetworkModel.Models.Abstractions;
 
 public abstract class IPDevice
 {
     protected IP IP { get; set; }
-    protected MAC MAC { get; }
+    protected MAC MAC { get; init; }
     
-    protected Frame EncapsulateL2(Packet packet, MAC destinations) 
+    protected Frame EncapsulateL2(IEthernetPayload payload, MAC destination) 
     {
-        DataLinkLayerHeader header = new() { Source = MAC, Destination = destinations };
+        DataLinkLayerHeader header = new() { Source = MAC, Destination = destination };
         
-        return new Frame(packet, header);
+        return new Frame(payload, header);
     }
 
-    protected Frame EncapsulateL2(ARPRequest arp)
+    protected ARPRequest CreateARP(IP destination)
     {
-        DataLinkLayerHeader header = new() { Source = MAC, Destination = arp.TargetMAC };
-
-        return new(arp, header);
+        return new ARPRequest { SenderIP = IP, SenderMAC = MAC, TargetIP = destination };
     }
 }
